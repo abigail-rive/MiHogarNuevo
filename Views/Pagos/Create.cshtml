@@ -1,0 +1,65 @@
+@model MiHogarNuevo.Models.Pago
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Create</h1>
+
+<h4>Pago</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="ID_Contrato" class="control-label"></label>
+                <input asp-for="ID_Contrato" class="form-control" />
+                <span asp-validation-for="ID_Contrato" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ID_MetodoPago" class="control-label"></label>
+                <input asp-for="ID_MetodoPago" class="form-control" />
+                <span asp-validation-for="ID_MetodoPago" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ID_EstadoPago" class="control-label"></label>
+                <input asp-for="ID_EstadoPago" class="form-control" />
+                <span asp-validation-for="ID_EstadoPago" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Fecha_Pago" class="control-label"></label>
+                <input asp-for="Fecha_Pago" class="form-control" />
+                <span asp-validation-for="Fecha_Pago" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Monto" class="control-label"></label>
+                <input asp-for="Monto" class="form-control" />
+                <span asp-validation-for="Monto" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Moneda" class="control-label"></label>
+                <input asp-for="Moneda" class="form-control" />
+                <span asp-validation-for="Moneda" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Referencia_Externa" class="control-label"></label>
+                <input asp-for="Referencia_Externa" class="form-control" />
+                <span asp-validation-for="Referencia_Externa" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Nota" class="control-label"></label>
+                <input asp-for="Nota" class="form-control" />
+                <span asp-validation-for="Nota" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+

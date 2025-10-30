@@ -1,0 +1,66 @@
+@model MiHogarNuevo.Models.Visita
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<h4>Visita</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="ID_Visita" />
+            <div class="form-group">
+                <label asp-for="ID_Propiedad" class="control-label"></label>
+                <input asp-for="ID_Propiedad" class="form-control" />
+                <span asp-validation-for="ID_Propiedad" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ID_UsuarioCliente" class="control-label"></label>
+                <input asp-for="ID_UsuarioCliente" class="form-control" />
+                <span asp-validation-for="ID_UsuarioCliente" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ID_Agente" class="control-label"></label>
+                <input asp-for="ID_Agente" class="form-control" />
+                <span asp-validation-for="ID_Agente" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ID_EstadoVisita" class="control-label"></label>
+                <input asp-for="ID_EstadoVisita" class="form-control" />
+                <span asp-validation-for="ID_EstadoVisita" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Inicio" class="control-label"></label>
+                <input asp-for="Inicio" class="form-control" />
+                <span asp-validation-for="Inicio" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Fin" class="control-label"></label>
+                <input asp-for="Fin" class="form-control" />
+                <span asp-validation-for="Fin" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Canal" class="control-label"></label>
+                <input asp-for="Canal" class="form-control" />
+                <span asp-validation-for="Canal" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Observaciones" class="control-label"></label>
+                <input asp-for="Observaciones" class="form-control" />
+                <span asp-validation-for="Observaciones" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+

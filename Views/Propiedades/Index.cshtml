@@ -1,0 +1,67 @@
+@model IEnumerable<MiHogarNuevo.Models.Propiedad>
+
+@{
+    ViewData["Title"] = "Propiedades";
+}
+
+<h1>Propiedades</h1>
+
+<!-- Formulario de Filtros -->
+<form asp-action="Index" method="get" class="mb-4">
+    <div class="row">
+        <div class="col-md-4">
+            <label class="form-label">Precio Mínimo</label>
+            <input type="number" name="precioMin" class="form-control" />
+        </div>
+        <div class="col-md-4">
+            <label class="form-label">Precio Máximo</label>
+            <input type="number" name="precioMax" class="form-control" />
+        </div>
+        <div class="col-md-4">
+            <label class="form-label">Área Mínima (m²)</label>
+            <input type="number" name="areaMin" class="form-control" />
+        </div>
+    </div>
+    <button type="submit" class="btn btn-primary mt-2">Filtrar</button>
+</form>
+
+<p>
+    <a asp-action="Create" class="btn btn-success">Crear Nueva</a>
+</p>
+
+<!-- Lista de Propiedades con Imágenes -->
+<div class="row">
+    @if (Model != null && Model.Any())
+    {
+        @foreach (var item in Model)
+        {
+            <div class="col-md-4 mb-3">
+                <div class="card h-100">
+                    @if (!string.IsNullOrEmpty(item.RutaImagen))
+                    {
+                        <img src="@item.RutaImagen" class="card-img-top" alt="@item.Titulo" style="max-height: 200px; object-fit: cover;">
+                    }
+                    else
+                    {
+                        <img src="/images/propiedades/no-image.jpg" class="card-img-top" alt="Sin imagen" style="max-height: 200px; object-fit: cover;">
+                    }
+                    <div class="card-body">
+                        <h5 class="card-title">@item.Titulo - @item.Precio.ToString("C")</h5>
+                        <p class="card-text">@item.Descripcion</p>
+                    </div>
+                    <div class="card-footer text-muted">
+                        <a asp-action="Edit" asp-route-id="@item.ID_Propiedad" class="btn btn-sm btn-warning">Editar</a>
+                        <a asp-action="Details" asp-route-id="@item.ID_Propiedad" class="btn btn-sm btn-info">Detalles</a>
+                        <a asp-action="Delete" asp-route-id="@item.ID_Propiedad" class="btn btn-sm btn-danger">Eliminar</a>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+    else
+    {
+        <div class="alert alert-info" role="alert">
+            No hay propiedades disponibles que coincidan con los filtros.
+        </div>
+    }
+</div>

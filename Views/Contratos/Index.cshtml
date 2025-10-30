@@ -1,0 +1,95 @@
+@model IEnumerable<MiHogarNuevo.Models.Contrato>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.ID_Propiedad)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ID_UsuarioCliente)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ID_TipoContrato)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ID_EstadoContrato)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Fecha_Inicio)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Fecha_Fin)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Precio_Final)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Precio_Mensual)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Deposito)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Nota)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Creado_En)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.ID_Propiedad)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ID_UsuarioCliente)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ID_TipoContrato)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ID_EstadoContrato)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Fecha_Inicio)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Fecha_Fin)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Precio_Final)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Precio_Mensual)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Deposito)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Nota)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Creado_En)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.ID_Contrato">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.ID_Contrato">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.ID_Contrato">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

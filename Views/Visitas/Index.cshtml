@@ -1,0 +1,77 @@
+@model IEnumerable<MiHogarNuevo.Models.Visita>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.ID_Propiedad)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ID_UsuarioCliente)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ID_Agente)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ID_EstadoVisita)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Inicio)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Fin)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Canal)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Observaciones)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.ID_Propiedad)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ID_UsuarioCliente)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ID_Agente)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ID_EstadoVisita)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Inicio)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Fin)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Canal)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Observaciones)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.ID_Visita">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.ID_Visita">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.ID_Visita">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
